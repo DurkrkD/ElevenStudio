@@ -79,3 +79,74 @@ cite{display:block;font-style:normal;font-size:14px;color:#6b717a;margin-top:10p
   .rodape{padding-bottom:110px}
 }
 @media (prefers-reduced-motion:reduce){.status.aberto .dot{animation:none}}
+
+/* ===== Animações ===== */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.mot{position:absolute;right:-60px;top:50%;width:min(560px,70vw);aspect-ratio:1;transform:translateY(-50%);opacity:.22;pointer-events:none}
+.mot svg{width:100%;height:100%}
+.mot .d,.mot .ring,.mot .sweep,.mot .wave{stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.mot .d{stroke-dasharray:1200;stroke-dashoffset:1200}
+.pronto .mot .d{animation:desenha 2.4s cubic-bezier(.6,0,.2,1) .5s forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.mot .ring{opacity:0;transform-origin:35% 50%}
+.pronto .mot .ring{animation:onda 3.2s ease-out 2.8s infinite}
+.n-eletricista .mot .ring{transform-origin:50% 50%}
+@keyframes onda{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.mot .sweep{stroke:#fff;stroke-width:14;opacity:0}
+.pronto .mot .sweep{animation:brilho 4.5s ease-in-out 2.6s infinite}
+@keyframes brilho{0%{opacity:0;transform:translateX(-160px)}25%{opacity:.7}50%{opacity:0;transform:translateX(220px)}100%{opacity:0;transform:translateX(220px)}}
+.mot .wave{stroke-dasharray:20 14}
+.pronto .mot .wave{animation:flui 1.6s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-68}}
+.mot .spin{transform-origin:200px 200px}
+.pronto .mot .spin{animation:gira 28s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.pronto .n-eletricista .mot .bolt,.n-eletricista.pronto .mot .bolt{animation:desenha 1.6s ease .5s forwards,pisca 5s steps(1) 2.4s infinite}
+@keyframes pisca{0%,100%{opacity:1}3%{opacity:.2}6%{opacity:1}9%{opacity:.4}12%{opacity:1}}
+.mot .sparks circle{fill:var(--acc);opacity:0}
+.pronto .mot .sparks circle{animation:faisca 1.8s ease-out infinite}
+.mot .sparks circle:nth-child(1){--x:-110px;--y:-90px;animation-delay:2.6s}
+.mot .sparks circle:nth-child(2){--x:100px;--y:-120px;animation-delay:2.8s}
+.mot .sparks circle:nth-child(3){--x:-40px;--y:50px;animation-delay:3.0s}
+.mot .sparks circle:nth-child(4){--x:120px;--y:50px;animation-delay:3.2s}
+.mot .sparks circle:nth-child(5){--x:-130px;--y:-20px;animation-delay:3.4s}
+.mot .sparks circle:nth-child(6){--x:30px;--y:-100px;animation-delay:3.6s}
+@keyframes faisca{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+
+/* abertura em sequência */
+.in{opacity:0;transform:translateY(22px)}
+.pronto .in{animation:entra .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d) * 120ms + 100ms)}
+@keyframes entra{to{opacity:1;transform:none}}
+/* telefone com reflexo passando */
+.fone{background:linear-gradient(100deg,var(--acc) 0 42%,#fff 50%,var(--acc) 58% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.pronto .fone{animation:entra .8s cubic-bezier(.2,.7,.2,1) forwards,reflexo 6s ease-in-out 1.6s infinite;animation-delay:calc(var(--d) * 120ms + 100ms),1.6s}
+@keyframes reflexo{0%,70%{background-position:100% 0}100%{background-position:0 0}}
+.status.aberto .dot{animation:pulso 2s infinite}
+/* botão do WhatsApp chama atenção uma vez */
+.pronto .hero .btn-wa{animation:cutuca .9s ease 2.2s 1}
+@keyframes cutuca{0%,100%{transform:none}30%{transform:scale(1.04)}60%{transform:scale(.99)}}
+.btn{transition:transform .15s ease,filter .15s ease}
+.btn:active{transform:scale(.97)}
+
+/* seções ao rolar */
+.r{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+.r.vis{opacity:1;transform:none}
+.lista li.r{transform:translateY(20px)}
+.lista li::before{content:"";display:block;height:3px;background:var(--acc);width:0;margin-top:-19px;margin-bottom:16px;transition:width .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms + .3s)}
+.lista li.vis::before{width:48px}
+blockquote.r{transform:translateX(-18px)}
+blockquote.r.vis{transform:none}
+
+/* barra do celular sobe quando o topo sai da tela */
+@media (max-width:760px){
+  .barra{transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .barra.mostra{transform:none}
+  .mot{right:-120px;top:auto;bottom:-80px;transform:none;width:360px;opacity:.13}
+}
+
+/* sem animação para quem pediu menos movimento */
+.sem-anim .in,.sem-anim .r{opacity:1!important;transform:none!important;animation:none!important}
+.sem-anim .mot .d{stroke-dashoffset:0}
+.sem-anim .barra{transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in,.r{opacity:1;transform:none}.mot .d{stroke-dashoffset:0}.fone{color:var(--acc);background:none}}
