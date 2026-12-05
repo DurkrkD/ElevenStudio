@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /admin/
+Disallow: /p/
 Sitemap: https://eleven-studio-bes1.onrender.com/sitemap.xml
