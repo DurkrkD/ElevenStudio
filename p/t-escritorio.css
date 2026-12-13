@@ -73,3 +73,4 @@ html:not(.calm) .hero .in { opacity: 0; translate: 0 12px; animation: entra .9s 
   .contato-grid { grid-template-columns: 1fr 1fr 1.2fr; gap: 48px; align-items: start; }
   .rodape { padding-bottom: 44px; }
 }
+.areas .vazio { border-bottom-style: dashed; } .areas .vazio h3 { color: var(--ouro-t); font-style: italic; } .agendado { color: var(--ink); font-size: 17px; }
