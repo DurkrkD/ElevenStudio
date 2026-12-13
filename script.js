@@ -162,7 +162,11 @@
     var num = String(g.whatsapp_numero || '').replace(/\D/g, '');
     if (num) {
       WA = 'https://wa.me/' + num + (g.whatsapp_mensagem ? '?text=' + encodeURIComponent(g.whatsapp_mensagem) : '');
-      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) { a.href = WA; });
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+        /* Links com data-wa-msg (ex.: página de sites) mantêm a própria mensagem, só trocam o número. */
+        var msg = a.getAttribute('data-wa-msg');
+        a.href = msg ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg) : WA;
+      });
     } else {
       var first = document.querySelector('a[href^="https://wa.me/"]');
       WA = first ? first.href : '';
