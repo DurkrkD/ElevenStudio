@@ -1311,9 +1311,9 @@ body.menu-open .wa-float { opacity: 0; pointer-events: none; }
 .sites-band .phone { display: none; }
 
 @media (min-width: 680px) {
-  .demos { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; overflow: visible; }
+  .demos { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); gap: 40px 24px; margin: 0; padding: 0; overflow: visible; }
   .demos-hint { display: none; }
-  .demos .phone { width: 100%; max-width: 260px; }
+  .demos .phone { width: 100%; max-width: 250px; }
   .includes { grid-template-columns: repeat(2, 1fr); column-gap: 48px; }
   .hero-facts { grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; }
   .hero-facts li { display: grid; }
@@ -1324,6 +1324,7 @@ body.menu-open .wa-float { opacity: 0; pointer-events: none; }
   .sites-hero-grid { grid-template-columns: 1.25fr .75fr; gap: 64px; }
   .sites-hero-phone { display: block; width: 100%; max-width: 320px; }
   .includes { grid-template-columns: repeat(3, 1fr); }
+  .demos { grid-template-columns: repeat(4, 1fr); }
   .sites-band .phone { width: 220px; margin: -90px 0 -90px; }
 }
 

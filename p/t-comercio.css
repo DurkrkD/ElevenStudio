@@ -1,0 +1,83 @@
+/* Modelo COMÉRCIO: padaria, mercado, loja. Caloroso, com pedido pelo WhatsApp. */
+body { --foco: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; color: #2b211c; background: var(--paper); font-size: 17px; line-height: 1.55; }
+.serif { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
+
+.topo { padding: 16px 0; }
+.topo .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.marca { font-family: "DM Serif Display", serif; font-size: 24px; color: var(--ink); line-height: 1.1; }
+.topo .st { font-size: 14px; font-weight: 600; color: var(--ink); }
+
+.hero { position: relative; padding: 36px 0 72px; overflow: hidden; }
+.hero h1 { font-size: clamp(3rem, 13vw, 6.4rem); color: var(--ink); max-width: 11ch; }
+.hero h1 span { color: var(--acc-t); }
+.hero .sub { margin-top: 18px; max-width: 30rem; font-size: 19px; color: #5a4a40; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 16px; font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .2s, background-color .2s; }
+.btn:active { transform: scale(.98); }
+.btn svg { width: 21px; height: 21px; }
+.btn-pri { background: var(--ink); color: var(--paper); }
+.btn-sec { background: color-mix(in srgb, var(--acc) 30%, var(--paper)); color: var(--ink); }
+.selo { position: relative; width: 150px; height: 150px; margin: 36px 0 0 auto; color: var(--ink); }
+.selo svg { width: 100%; height: 100%; }
+.selo .gira { transform-origin: 50% 50%; }
+html:not(.calm) .selo .gira { animation: gira 22s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.selo b { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 34px; line-height: .9; color: var(--ink); }
+
+.bloco { padding: 64px 0; }
+.bloco h2 { font-size: clamp(2.2rem, 8.4vw, 3.8rem); color: var(--ink); max-width: 14ch; }
+.bloco .lead { margin-top: 12px; color: #5a4a40; max-width: 32rem; }
+
+.pedido { background: #fff; border-radius: 32px 32px 0 0; }
+.ped-lista { margin-top: 28px; display: grid; gap: 0; }
+.ped-lista li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 16px 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent); }
+.ped-lista h3 { font-size: 18px; font-weight: 600; color: var(--ink); }
+.ped-lista p { grid-column: 1; font-size: 15px; color: #7a6a5f; }
+.ped-lista .pr { font-variant-numeric: tabular-nums; }
+.qtd { grid-row: span 2; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper); }
+.qtd button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.qtd button:hover { background: color-mix(in srgb, var(--acc) 35%, var(--paper)); }
+.qtd .q { min-width: 18px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ped-lista li.tem .qtd { background: var(--acc); }
+.ped-bar { position: sticky; bottom: 12px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 10px 10px 10px 20px; border-radius: 20px; background: var(--ink); color: var(--paper); box-shadow: 0 16px 34px -16px rgba(40,20,10,.6); }
+.ped-resumo { font-size: 15px; font-weight: 600; }
+.ped-enviar { min-height: 48px; padding: 0 18px; border-radius: 14px; background: #25d366; color: #052e17; }
+.ped-enviar[aria-disabled] { background: rgba(255,255,255,.14); color: rgba(255,255,255,.6); cursor: not-allowed; }
+.ped-nota { margin-top: 12px; font-size: 14px; color: #7a6a5f; }
+
+.encomenda { background: var(--ink); color: var(--paper); }
+.encomenda h2 { color: var(--paper); }
+.encomenda .lead { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+.cards { margin-top: 32px; display: grid; gap: 12px; }
+.cards li { padding: 24px; border-radius: 22px; background: color-mix(in srgb, var(--paper) 9%, transparent); }
+.cards h3 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--acc); }
+.cards p { margin-top: 6px; color: color-mix(in srgb, var(--paper) 80%, transparent); font-size: 16px; }
+.encomenda .btn-pri { background: var(--acc); color: var(--acc-ink); margin-top: 28px; }
+
+.onde-grid { display: grid; gap: 28px; margin-top: 28px; }
+.onde-grid h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.horas { --linha: color-mix(in srgb, var(--ink) 14%, transparent); margin-bottom: 22px; font-size: 16px; }
+.end { color: #5a4a40; }
+.link { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--ink); text-underline-offset: 4px; }
+.mapa { border-radius: 24px; }
+
+.rodape { padding: 32px 0 40px; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); font-size: 15px; color: #5a4a40; }
+.rodape .wrap { display: grid; gap: 8px; }
+.rodape strong { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 22px; color: var(--ink); }
+
+html:not(.calm) .hero .in { opacity: 0; translate: 0 16px; animation: entra .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 90ms + 60ms); }
+@keyframes entra { to { opacity: 1; translate: none; } }
+
+@media (min-width: 720px) {
+  .wrap { width: min(100% - 64px, 1080px); }
+  .hero { padding: 64px 0 104px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+  .selo { width: 210px; height: 210px; margin: 0; }
+  .selo b { font-size: 46px; }
+  .bloco { padding: 104px 0; }
+  .ped-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+  .ped-wrap > div:first-child { position: sticky; top: 32px; }
+  .ped-lista { margin-top: 0; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .onde-grid { grid-template-columns: .9fr 1.1fr; gap: 56px; }
+}

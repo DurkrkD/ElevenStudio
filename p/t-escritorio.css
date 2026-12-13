@@ -1,0 +1,75 @@
+/* Modelo ESCRITÓRIO: advocacia e profissões com regras de publicidade. Sóbrio, informativo, tipográfico. */
+body { --foco: var(--ink); --ouro-t: color-mix(in srgb, var(--acc) 70%, #000); font-family: "Inter", system-ui, sans-serif; color: #1c2320; background: var(--paper); font-size: 17px; line-height: 1.65; }
+.serif { font-family: "Fraunces", Georgia, serif; font-weight: 400; letter-spacing: -0.015em; line-height: 1.08; }
+
+.topo { padding: 22px 0; }
+.topo .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.marca { font-family: "Fraunces", serif; font-weight: 600; font-size: 20px; color: var(--ink); line-height: 1.2; }
+.marca small { display: block; font-family: "Inter", sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: .02em; color: var(--ouro-t); margin-top: 2px; }
+.topo-cta { display: none; color: var(--ink); font-weight: 600; font-size: 15px; text-underline-offset: 5px; }
+
+.hero { padding: 48px 0 72px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.cidade { font-size: 15px; color: var(--ouro-t); font-weight: 500; }
+.hero h1 { margin-top: 18px; font-size: clamp(2.4rem, 9.4vw, 5rem); color: var(--ink); max-width: 15ch; }
+.hero h1 em { font-style: italic; color: var(--ouro-t); }
+.hero .sub { margin-top: 22px; max-width: 34rem; font-size: 18.5px; color: #3f4a45; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 4px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 16px; transition: background-color .2s; }
+.btn:hover { background: color-mix(in srgb, var(--ink) 82%, #000); }
+.btn svg { width: 20px; height: 20px; }
+.tel-l { color: var(--ink); font-weight: 600; text-underline-offset: 5px; }
+
+.bloco { padding: 72px 0; }
+.bloco + .bloco { border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.bloco h2 { font-size: clamp(2rem, 7vw, 3.2rem); color: var(--ink); max-width: 18ch; }
+.bloco .lead { margin-top: 14px; max-width: 36rem; color: #3f4a45; }
+
+.areas { margin-top: 36px; border-top: 1px solid var(--ink); }
+.areas li { display: grid; gap: 6px; padding: 24px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.areas h3 { font-family: "Fraunces", serif; font-weight: 400; font-size: 26px; color: var(--ink); letter-spacing: -0.01em; line-height: 1.2; }
+.areas p { color: #3f4a45; max-width: 38rem; }
+
+.sobre-grid { display: grid; gap: 32px; margin-top: 8px; }
+.mono { display: grid; place-items: center; aspect-ratio: 1; max-width: 280px; background: var(--ink); color: var(--paper); font-family: "Fraunces", serif; font-style: italic; font-size: clamp(5rem, 22vw, 8rem); line-height: 1; letter-spacing: -0.04em; position: relative; }
+.mono::after { content: ""; position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, var(--acc) 60%, transparent); }
+.sobre-txt p + p { margin-top: 14px; }
+.sobre-txt p { color: #3f4a45; max-width: 36rem; }
+.assin { margin-top: 24px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.assin strong { display: block; font-family: "Fraunces", serif; font-weight: 600; font-size: 20px; color: var(--ink); }
+.assin span { font-size: 14px; color: var(--ouro-t); font-weight: 500; }
+
+.etapas { margin-top: 36px; display: grid; gap: 28px; counter-reset: e; }
+.etapas li { counter-increment: e; display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; }
+.etapas li::before { content: counter(e) "."; grid-row: span 2; font-family: "Fraunces", serif; font-style: italic; font-size: 34px; line-height: 1; color: var(--ouro-t); }
+.etapas h3 { font-size: 18px; font-weight: 600; color: var(--ink); }
+.etapas p { color: #3f4a45; font-size: 16px; }
+
+.contato-grid { display: grid; gap: 32px; margin-top: 32px; }
+.contato-grid dl { display: grid; gap: 18px; }
+.contato-grid dt { font-size: 13px; font-weight: 600; color: var(--ouro-t); letter-spacing: .02em; }
+.contato-grid dd { color: var(--ink); font-size: 18px; }
+.contato-grid dd a { text-underline-offset: 4px; }
+.horas { --linha: color-mix(in srgb, var(--ink) 12%, transparent); font-size: 16px; }
+.mapa { aspect-ratio: 4 / 3; border-radius: 2px; filter: grayscale(.6) contrast(1.05); }
+
+.rodape { background: var(--ink); color: color-mix(in srgb, var(--paper) 78%, transparent); padding: 44px 0 112px; font-size: 14.5px; }
+.rodape .wrap { display: grid; gap: 18px; }
+.rodape strong { font-family: "Fraunces", serif; font-weight: 600; font-size: 20px; color: var(--paper); }
+.rodape .aviso { font-size: 13px; opacity: .75; max-width: 46rem; }
+
+html:not(.calm) .hero .in { opacity: 0; translate: 0 12px; animation: entra .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 110ms + 60ms); }
+@keyframes entra { to { opacity: 1; translate: none; } }
+
+@media (min-width: 720px) {
+  .wrap { width: min(100% - 64px, 1080px); }
+  .topo-cta { display: inline; }
+  .hero { padding: 88px 0 112px; }
+  .bloco { padding: 112px 0; }
+  .areas li { grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 30px 0; align-items: baseline; }
+  .sobre-grid { grid-template-columns: 280px 1fr; gap: 64px; align-items: start; }
+  .etapas { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .etapas li { grid-template-columns: 1fr; }
+  .etapas li::before { grid-row: auto; margin-bottom: 10px; }
+  .contato-grid { grid-template-columns: 1fr 1fr 1.2fr; gap: 48px; align-items: start; }
+  .rodape { padding-bottom: 44px; }
+}
