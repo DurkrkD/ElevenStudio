@@ -73,15 +73,28 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px 12% 0px', threshold: 0 });
     }
     items.forEach(function (el) { observer.observe(el); });
+  }
+  function showAll() {
+    document.querySelectorAll('[data-reveal]:not(.is-in)').forEach(function (el) {
+      el.classList.add('is-in');
+      if (observer) observer.unobserve(el);
+    });
   }
   function startReveal() {
     if (revealStarted) return;
     revealStarted = true;
+    /* Chegou por um link com âncora (ex.: #valores): mostra tudo, sem tela em branco. */
+    if (location.hash) { showAll(); return; }
     reveal(document);
   }
+  /* Clique em link interno (#valores, #exemplos): mostra tudo antes de rolar. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').length > 1) showAll();
+  });
 
   /* ---------- Lightbox: ampliar imagens (página de referências) ---------- */
   var lb = document.getElementById('lightbox');
